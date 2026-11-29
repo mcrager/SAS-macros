@@ -218,7 +218,7 @@ run;
 **********************************************************************************************/
 
 proc surveylogistic data=qqindata NAMELEN=30;
-     weight qqweight;
+     weight &weight.;
      model &response.(event="&event.") = %do i = 1 %to &nvar.; &&var&i.. %end; / noint covb;    
 %if %length(&sampstrata.) > 0 %then strata &sampstrata.;;  
 run;
